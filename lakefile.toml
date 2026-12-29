@@ -5,10 +5,22 @@ keywords = ["law", "regulation", "rules-as-code", "finance", "compliance", "form
 homepage = "https://github.com/esploro-group/lexcore"
 license = "Apache-2.0"
 licenseFiles = ["LICENSE", "NOTICE"]
-defaultTargets = ["Lexcore"]
+defaultTargets = ["LexcoreCore", "LexcoreCorpus", "Lexcore"]
 
+# Keep the existing import Lexcore umbrella intact for the transition release.
 [[lean_lib]]
 name = "Lexcore"
+roots = []
+globs = ["Lexcore"]
+
+[[lean_lib]]
+name = "LexcoreCore"
+roots = ["Lexcore.Core", "Lexcore.Audit", "Lexcore.Theorems", "Lexcore.Lits", "Lexcore.Provision", "Lexcore.Observation"]
+
+[[lean_lib]]
+name = "LexcoreCorpus"
+roots = ["Lexcore.Corpus"]
+globs = ["Lexcore.Corpus.*", "Lexcore.AU.+", "Lexcore.CA.+", "Lexcore.EU.+", "Lexcore.HK.+", "Lexcore.JP.+", "Lexcore.UK.+", "Lexcore.US.+"]
 
 [leanOptions]
 linter.missingDocs = true
