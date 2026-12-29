@@ -60,9 +60,22 @@ Keep the package name lower-case (`lexcore`) and the library and namespace `Lexc
 
 ## Library layout for downstream users
 
-- Lake builds only what a consumer imports, so splitting into several `lean_lib`s is about default targets and making intent clear. Proposed split:
-  - `Lexcore`: core semantics (Core, Audit, Theorems, Lits), Provision and Observation.
-  - `LexcoreCorpus`: generated `Lexcore/Corpus/*` (today LegislationUK, Ecfr, Eurlex) plus per-jurisdiction formalisations such as `Lexcore/UK/FSMA/S21`. This is optional: if the Python tooling assumes one library, keep one and document which modules to import.
-  
-  A rule-pack author who needs only the semantics then never builds the corpus. Tracked in [#59](https://github.com/esploro-group/lexcore/issues/59).
+The package remains `lexcore`: downstream projects keep their existing `[[require]]` entry and
+pinned Lean toolchain. There are three Lake library targets:
+
+- `LexcoreCore`: semantics (`Core`, `Audit`, `Theorems`, `Lits`), `Provision` and `Observation`.
+- `LexcoreCorpus`: generated `Lexcore/Corpus/*` and the jurisdiction formalisations.
+- `Lexcore`: compatibility umbrella for one release, retaining the existing `import Lexcore`
+  behaviour (which builds the corpus as well as the core).
+
+For a semantics-only rule pack, require lexcore and import the core modules you need, for example
+`import Lexcore.Core` and `import Lexcore.Theorems`. For a pack that cites a specific jurisdiction,
+import that module, for example `import Lexcore.UK.FSMA.S21`. The target names are Lake build
+targets, not new Lean import paths. Lake builds only what the downstream module imports.
+
+From a lexcore checkout, `lake build LexcoreCore` builds the core without corpus modules;
+`lake build LexcoreCorpus` builds the corpus with its dependencies. Bare `lake build` still builds
+all three, including the compatibility umbrella. Tracked in
+[#59](https://github.com/esploro-group/lexcore/issues/59).
+
 - **Adopt the module system.** It has been stable since Lean 4.27 ([4.27.0 release notes](https://lean-lang.org/doc/reference/latest/releases/v4.27.0/)), and Mathlib and its dependencies use it fully. In Mathlib it halved memory use ([FLoC 2026 project update](https://sebasti.a.nullri.ch/files/floc2026.pdf)). Under it, declarations are private by default and proofs stay private. A large generated corpus gains the most from the smaller rebuild surface. Tracked in [#60](https://github.com/esploro-group/lexcore/issues/60).
