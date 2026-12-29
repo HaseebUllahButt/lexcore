@@ -7,6 +7,11 @@ Lake package, the Python package and the agent plugin. Release tags are `v0.x.y`
 
 ## Unreleased
 
+- Split the Lake build into `LexcoreCore` (semantics, provision and observation modules)
+  and `LexcoreCorpus` (generated corpus and jurisdiction formalisations). `Lexcore` keeps
+  its existing umbrella imports for one release; downstream projects should migrate to
+  the core or corpus modules they need. See the
+  [library layout](docs/ecosystem/lake-reservoir.md#library-layout-for-downstream-users) (#59).
 - Add a reproducible identifier crosswalk between lexcore's 37 pinned 17 CFR sections
   and lean-us-law. The [report](docs/ecosystem/lean-us-law-crosswalk.md) and
   [full JSON mapping](docs/ecosystem/lean-us-law-crosswalk.json) record section ids,
