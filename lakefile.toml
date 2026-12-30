@@ -10,8 +10,7 @@ defaultTargets = ["LexcoreCore", "LexcoreCorpus", "Lexcore"]
 # Keep the existing import Lexcore umbrella intact for the transition release.
 [[lean_lib]]
 name = "Lexcore"
-roots = []
-globs = ["Lexcore"]
+roots = ["Lexcore"]
 
 [[lean_lib]]
 name = "LexcoreCore"
