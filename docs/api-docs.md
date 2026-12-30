@@ -8,7 +8,7 @@ that require lexcore never download it.
 
 ```sh
 lake build                         # the library first
-cd docbuild && lake build Lexcore:docs
+cd docbuild && lake build LexcoreCore:docs LexcoreCorpus:docs Lexcore:docs
 python3 -m http.server -d .lake/build/doc 8000   # then open http://localhost:8000/Lexcore.html
 ```
 

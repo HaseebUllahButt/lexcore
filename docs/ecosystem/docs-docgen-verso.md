@@ -23,7 +23,7 @@ name = "doc-gen4"
 rev = "v4.37.1"   # match lean-toolchain; bump together
 ```
 
-Then run `cd docbuild && lake update doc-gen4 && lake build Lexcore:docs`. Output lands in `docbuild/.lake/build/doc/`.
+Then run `cd docbuild && lake update doc-gen4 && lake build LexcoreCore:docs LexcoreCorpus:docs Lexcore:docs`. Output lands in `docbuild/.lake/build/doc/`.
 
 Things to know:
 - **Pin `rev` to the toolchain tag**, not `main`, and bump it in the same PR as `lean-toolchain`. Projects that do this (geolean, math_physics_theory) run `lake -d docbuild update` as part of the bump ([geolean](https://github.com/gmboquet/geolean), [math_physics_theory PR #4](https://github.com/math-physics-lab/math_physics_theory/pull/4)).

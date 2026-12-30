@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   docs:
-    name: doc-gen4 (lake build Lexcore:docs)
+    name: doc-gen4 (lake build LexcoreCore:docs LexcoreCorpus:docs Lexcore:docs)
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -72,9 +72,9 @@ jobs:
         with:
           path: .lake/packages
           key: docgen-${{ hashFiles('lean-toolchain', 'docbuild/lake-manifest.json') }}
-      - name: lake build Lexcore:docs
+      - name: lake build LexcoreCore:docs LexcoreCorpus:docs Lexcore:docs
         working-directory: docbuild
-        run: lake build Lexcore:docs
+        run: lake build LexcoreCore:docs LexcoreCorpus:docs Lexcore:docs
       - name: The Lexcore pages were generated
         run: |
           test -s docbuild/.lake/build/doc/Lexcore/UK/FSMA/S21.html
